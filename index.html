@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>涡喷发动机交互模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>涡喷发动机模拟器</h1>
+            <div class="status-bar">
+                状态：<span id="engine-status">离线</span> | 
+                推力：<span id="thrust-val">0</span> kN |
+                视图：<span id="view-mode">内部结构</span>
+            </div>
+        </header>
+
+        <main>
+            <canvas id="engineCanvas"></canvas>
+            
+            <div class="dashboard">
+                <div class="control-group">
+                    <label>油门 (N1)</label>
+                    <input type="range" id="throttle" min="0" max="100" value="0">
+                    <span id="throttle-display">0%</span>
+                </div>
+                <div class="button-group">
+                    <button id="startBtn" class="btn-start">启动发动机</button>
+                    <button id="stopBtn" class="btn-stop">关闭发动机</button>
+                    <button id="viewToggleBtn" class="btn-toggle">显示外观</button>
+                </div>
+            </div>
+        </main>
+
+        <aside class="telemetry">
+            <h3>遥测数据</h3>
+            <div class="data-row">T3（压气机出口）：<span id="t3-val">288</span> K</div>
+            <div class="data-row">T4（涡轮入口）：<span id="t4-val">288</span> K</div>
+            <div class="data-row">燃油流量：<span id="fuel-val">0</span> kg/s</div>
+        </aside>
+    </div>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
